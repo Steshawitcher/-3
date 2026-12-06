@@ -1,14 +1,13 @@
-n=int(input())
-a=list(map(int, input().split()))
-s=0
-x=1 
-for i in range(n):
-    if a[i]> a[(i+1)%n]:
-        s+=1 
-        x=i 
-if s==0:
-    print(0)
-elif s>1:
-    print(-1)
+n, d = map(int, input().split())
+if d%2==1:
+    a=d 
+else: 
+    a=d+1
+if n%2==0:
+    b=n-1
 else:
-    print(min(x+1, n-x-1))
+    b=n-2
+if a>b:
+    print(0)
+else:
+    print((2*n-a-b)*((b-a)//2 +1)//2)
